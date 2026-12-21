@@ -1,69 +1,333 @@
-import Image from "next/image";
+"use client";
+
+import { useEffect, useState } from "react";
+import { supabase, WHATSAPP_NUMBER } from "@/lib/supabase";
+
+const slides = [
+  {
+    title: "🚚 Road Haulage",
+    text: "Interstate trucking and container haulage across Nigeria",
+    img: "https://images.unsplash.com/photo-1519003722824-194d4455a60c?q=80&w=1800&auto=format&fit=crop",
+  },
+  {
+    title: "🚢 Sea Freight & Clearing",
+    text: "Port clearing from Apapa, Tin Can and Lekki to anywhere",
+    img: "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?q=80&w=1800&auto=format&fit=crop",
+  },
+  {
+    title: "✈️ Air Freight",
+    text: "Fast air cargo for urgent and valuable shipments",
+    img: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=1800&auto=format&fit=crop",
+  },
+  {
+    title: "🏭 Warehousing & Distribution",
+    text: "Safe storage, sorting and nationwide distribution",
+    img: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=1800&auto=format&fit=crop",
+  },
+  {
+    title: "🏠 Relocation & Interstate Delivery",
+    text: "House, office and goods delivery between states",
+    img: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?q=80&w=1800&auto=format&fit=crop",
+  },
+];
 
 export default function Home() {
+  const [slide, setSlide] = useState(0);
+  const [form, setForm] = useState({
+    name: "",
+    phone: "",
+    pickup_city: "",
+    delivery_city: "",
+    cargo_type: "General Goods",
+    weight: "",
+    message: "",
+  });
+  const [sending, setSending] = useState(false);
+  const [trackNo, setTrackNo] = useState("");
+  const [tracked, setTracked] = useState(false);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setSlide((s) => (s + 1) % slides.length);
+    }, 4000);
+    return () => clearInterval(timer);
+  }, []);
+
+  async function submitQuote(e: React.FormEvent) {
+    e.preventDefault();
+    setSending(true);
+    const { error } = await supabase.from("enquiries").insert({
+      ...form,
+      type: "quote",
+      status: "new",
+    });
+    setSending(false);
+    if (error) {
+      alert("Could not save. Please try again.");
+      console.log(error);
+      return;
+    }
+    const text = encodeURIComponent(
+      `Hello Omorisco,\n\nI want a haulage quote.\nName: ${form.name}\nPhone: ${form.phone}\nFrom: ${form.pickup_city}\nTo: ${form.delivery_city}\nCargo: ${form.cargo_type}\nWeight/Size: ${form.weight}\nMessage: ${form.message}`
+    );
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank");
+    alert("Saved successfully. WhatsApp is opening now.");
+  }
+
+  const inputClass =
+    "w-full border border-gray-300 rounded-xl px-4 py-3 text-black";
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+    <main className="min-h-screen bg-[#f4f6f9] text-[#0A2342]">
+      <header className="sticky top-0 z-20 bg-[#0A2342] text-white px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+        <a href="#home" className="flex items-center gap-3">
+          <img
+            src="/logo.webp"
+            alt="Omorisco Logo"
+            className="w-20 h-20 md:w-24 md:h-24 rounded-2xl object-cover bg-white shadow"
+          />
+          <div>
+            <b className="text-xl md:text-2xl tracking-wide block leading-tight">
+              OMORISCO <span className="text-orange-500">HAULAGE</span>
+            </b>
+            <span className="text-xs md:text-sm text-blue-200">
+              Haulage and Logistics at its Best
+            </span>
+          </div>
+        </a>
+        <nav className="flex flex-wrap gap-2 text-sm font-bold">
+          <a className="px-3 py-2 rounded-full hover:bg-orange-500" href="#home">Home</a>
+          <a className="px-3 py-2 rounded-full hover:bg-orange-500" href="#services">Services</a>
+          <a className="px-3 py-2 rounded-full hover:bg-orange-500" href="#about">About</a>
+          <a className="px-3 py-2 rounded-full hover:bg-orange-500" href="#quote">Quote / Track</a>
+          <a className="px-3 py-2 rounded-full hover:bg-orange-500" href="#contact">Contact</a>
+        </nav>
+      </header>
+
+      {/* SERVICES SLIDESHOW AT TOP */}
+      <section id="home" className="relative text-white overflow-hidden">
+        <div
+          className="min-h- bg-contain bg-no-repeat bg-center bg-[#0A2342] transition-all duration-700 flex items-center"
+          style={{
+            backgroundImage: `linear-gradient(rgba(10,35,66,0.78), rgba(10,35,66,0.78)), url('${slides[slide].img}')`,
+          }}
+        >
+          <div className="max-w-6xl mx-auto px-5 py-20 text-center w-full">
+            <img
+              src="/logo.webp"
+              alt="Omorisco Logo"
+              className="w-36 h-36 md:w-44 md:h-44 object-cover rounded-3xl bg-white mx-auto shadow-2xl"
             />
-            Deploy Now
-          </a>
+            <p className="text-orange-400 font-bold mt-6">
+              RC: 7313262 • SHIPS NATIONWIDE
+            </p>
+            <h1 className="text-4xl md:text-6xl font-black mt-3">
+              We Move Nigeria.
+              <br />
+              Fast, Safe, Nationwide.
+            </h1>
+
+            <div className="mt-6 bg-white/10 backdrop-blur rounded-2xl px-5 py-4 max-w-2xl mx-auto">
+              <h2 className="text-2xl md:text-3xl font-black">
+                {slides[slide].title}
+              </h2>
+              <p className="text-blue-100 mt-1">{slides[slide].text}</p>
+            </div>
+
+            <div className="mt-7 flex flex-wrap justify-center gap-3">
+              <a href="#quote" className="bg-orange-500 text-white font-bold px-6 py-3 rounded-full">
+                Get a Quote →
+              </a>
+              <a
+                href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello Omorisco, I want to make an enquiry.")}`}
+                target="_blank"
+                className="bg-white text-[#0A2342] font-bold px-6 py-3 rounded-full"
+              >
+                Chat on WhatsApp
+              </a>
+            </div>
+
+            <div className="flex justify-center gap-2 mt-8">
+              {slides.map((s, i) => (
+                <button
+                  key={s.title}
+                  onClick={() => setSlide(i)}
+                  className={`h-3 rounded-full transition-all ${
+                    i === slide ? "w-10 bg-orange-500" : "w-3 bg-white/60"
+                  }`}
+                  aria-label={s.title}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="services" className="max-w-6xl mx-auto px-5 py-10">
+        <h2 className="text-3xl font-black">
+          Our <span className="text-orange-500">Services</span>
+        </h2>
+        <div className="grid md:grid-cols-3 gap-4 mt-6">
+          {slides.map((s, i) => (
+            <button
+              key={s.title}
+              onClick={() => {
+                setSlide(i);
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
+              className="bg-white rounded-2xl shadow overflow-hidden text-left"
+            >
+              <img src={s.img} alt={s.title} className="w-full h-40 object-cover" />
+              <div className="p-5">
+                <h3 className="font-bold">{s.title}</h3>
+                <p className="text-gray-600 mt-2">{s.text}</p>
+              </div>
+            </button>
+          ))}
+          <div className="bg-[#0A2342] text-white rounded-2xl shadow p-6 flex flex-col justify-center">
+            <h3 className="font-bold text-xl">🏢 Corporate Logistics</h3>
+            <p className="text-blue-100 mt-2">
+              Contracts for traders, companies, manufacturers and e-commerce.
+            </p>
+            <a href="#quote" className="mt-4 bg-orange-500 text-center font-bold px-4 py-2 rounded-full">
+              Request Contract
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="max-w-6xl mx-auto px-5 py-4 grid md:grid-cols-4 gap-4 text-center">
+        {[
+          ["36 + FCT", "States Covered"],
+          ["Road • Sea • Air", "Full Coverage"],
+          ["Safe & Secure", "Handled With Care"],
+          ["RC: 7313262", "Registered Company"],
+        ].map(([a, b]) => (
+          <div key={a} className="bg-white rounded-2xl p-5 shadow">
+            <b className="text-orange-500 text-xl block">{a}</b>
+            <span className="text-gray-600">{b}</span>
+          </div>
+        ))}
+      </section>
+
+      <section id="about" className="max-w-6xl mx-auto px-5 py-10">
+        <div className="grid md:grid-cols-2 gap-8 items-center">
+          <div>
+            <h2 className="text-3xl font-black">
+              About <span className="text-orange-500">Omorisco</span>
+            </h2>
+            <p className="mt-3 text-gray-600">
+              We help businesses and individuals move goods safely across Nigeria,
+              from Lagos ports to every state, town and market.
+            </p>
+            <div className="space-y-3 mt-5">
+              <p><b>Our Mission:</b> Move goods safely, on time, and at fair prices.</p>
+              <p><b>Our Vision:</b> Become one of Nigeria's most trusted logistics brands.</p>
+              <p><b>Our Promise:</b> Clear pricing, honest updates, cargo treated like our own.</p>
+            </div>
+          </div>
+          <img
+            src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?q=80&w=1200&auto=format&fit=crop"
+            alt="Warehouse logistics"
+            className="w-full h-80 object-cover rounded-3xl shadow"
+          />
+        </div>
+      </section>
+
+      <section id="quote" className="max-w-4xl mx-auto px-5 py-10">
+        <h2 className="text-3xl font-black">
+          Get a <span className="text-orange-500">Quote</span>
+        </h2>
+        <p className="text-gray-600 mt-2">
+          Fill this form. It will save in our database and open WhatsApp.
+        </p>
+        <form onSubmit={submitQuote} className="bg-white rounded-2xl shadow p-6 mt-6 space-y-4">
+          <input required placeholder="Your name" className={inputClass}
+            value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+          <input required placeholder="Your phone number" className={inputClass}
+            value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
+          <div className="grid md:grid-cols-2 gap-4">
+            <input required placeholder="Pickup city e.g. Lagos" className={inputClass}
+              value={form.pickup_city} onChange={(e) => setForm({ ...form, pickup_city: e.target.value })} />
+            <input required placeholder="Delivery city e.g. Abuja" className={inputClass}
+              value={form.delivery_city} onChange={(e) => setForm({ ...form, delivery_city: e.target.value })} />
+          </div>
+          <select className={inputClass} value={form.cargo_type}
+            onChange={(e) => setForm({ ...form, cargo_type: e.target.value })}>
+            <option>General Goods</option>
+            <option>Container</option>
+            <option>Electronics</option>
+            <option>Furniture / Relocation</option>
+            <option>Bulk / Industrial</option>
+            <option>Other</option>
+          </select>
+          <input placeholder="Weight / Size e.g. 2 tons" className={inputClass}
+            value={form.weight} onChange={(e) => setForm({ ...form, weight: e.target.value })} />
+          <textarea placeholder="Extra message" className={inputClass}
+            value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} />
+          <button disabled={sending} className="w-full bg-orange-500 text-white font-bold py-3 rounded-full">
+            {sending ? "Saving..." : "Save & Send on WhatsApp →"}
+          </button>
+        </form>
+
+        <div className="bg-white rounded-2xl shadow p-6 mt-6">
+          <h3 className="font-bold text-xl">Track your shipment</h3>
+          <div className="flex gap-2 mt-3">
+            <input placeholder="e.g. OMR-12345" className={inputClass}
+              value={trackNo} onChange={(e) => setTrackNo(e.target.value)} />
+            <button onClick={() => setTracked(true)}
+              className="bg-[#0A2342] text-white font-bold px-5 rounded-xl">
+              Track
+            </button>
+          </div>
+          {tracked && (
+            <div className="mt-4 border-l-4 border-orange-500 pl-4 space-y-2">
+              <p><b>Tracking:</b> {trackNo || "OMR-12345"}</p>
+              <p>✅ Booking Confirmed</p>
+              <p>🚚 In Transit</p>
+              <p>📍 Arriving Soon, driver will call you</p>
+            </div>
+          )}
+        </div>
+      </section>
+
+      <section id="contact" className="max-w-6xl mx-auto px-5 py-10">
+        <div className="bg-[#0A2342] text-white rounded-3xl p-8">
+          <h2 className="text-3xl font-black">
+            Contact <span className="text-orange-400">Us</span>
+          </h2>
+          <p className="mt-3 text-blue-100">
+            Lagos, Nigeria, serving nationwide.
+            <br />
+            WhatsApp: +234 904 048 8390
+            <br />
+            Mon to Sat, 8am to 6pm
+          </p>
           <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
+            href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello Omorisco, I want to make an enquiry.")}`}
             target="_blank"
-            rel="noopener noreferrer"
+            className="inline-block mt-5 bg-green-500 text-white font-bold px-6 py-3 rounded-full"
           >
-            Documentation
+            Message Us on WhatsApp
           </a>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <footer className="bg-[#0A2342] text-white text-center px-5 py-8">
+        <img src="/logo.webp" alt="Omorisco Logo" className="w-20 h-20 object-cover rounded-2xl bg-white mx-auto" />
+        <b className="block mt-3">OMORISCO HAULAGE AND LOGISTICS COMPANY LIMITED</b>
+        <p className="text-blue-200 mt-2">
+          Haulage and Logistics at its Best • Ships Nationwide
+        </p>
+      </footer>
+
+      <a
+        href={`https://wa.me/${WHATSAPP_NUMBER}`}
+        target="_blank"
+        className="fixed bottom-5 right-5 bg-green-500 text-white font-bold px-5 py-3 rounded-full shadow-lg z-20"
+      >
+        💬 WhatsApp Us
+      </a>
+    </main>
   );
 }
