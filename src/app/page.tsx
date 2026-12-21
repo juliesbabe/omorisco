@@ -78,7 +78,7 @@ export default function Home() {
     "w-full border border-gray-300 rounded-xl px-4 py-3 text-black";
 
   return (
-    <main className="min-h-screen bg-[#f4f6f9] text-[#0A2342]">
+    <main className="min-h-screen bg-gradient-to-b from-[#DFF3FF] via-[#BFE7FF] to-[#EAF7FF] text-[#0A2342]">
       <header className="sticky top-0 z-20 bg-[#0A2342] text-white px-5 py-3 flex flex-wrap items-center justify-between gap-3">
         <a href="#home" className="flex items-center gap-3">
           <img
