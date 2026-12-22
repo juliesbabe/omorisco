@@ -1,30 +1,36 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { supabase, WHATSAPP_NUMBER } from "@/lib/supabase";
 
 const slides = [
   {
+    id: "road",
     title: "🚚 Road Haulage",
     text: "Interstate trucking and container haulage across Nigeria",
     img: "https://images.unsplash.com/photo-1519003722824-194d4455a60c?q=80&w=1800&auto=format&fit=crop",
   },
   {
+    id: "sea",
     title: "🚢 Sea Freight & Clearing",
     text: "Port clearing from Apapa, Tin Can and Lekki to anywhere",
     img: "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?q=80&w=1800&auto=format&fit=crop",
   },
   {
+    id: "air",
     title: "✈️ Air Freight",
     text: "Fast air cargo for urgent and valuable shipments",
     img: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=1800&auto=format&fit=crop",
   },
   {
+    id: "warehouse",
     title: "🏭 Warehousing & Distribution",
     text: "Safe storage, sorting and nationwide distribution",
     img: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=1800&auto=format&fit=crop",
   },
   {
+    id: "relocation",
     title: "🏠 Relocation & Interstate Delivery",
     text: "House, office and goods delivery between states",
     img: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?q=80&w=1800&auto=format&fit=crop",
@@ -80,7 +86,7 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-gradient-to-b from-[#DFF3FF] via-[#BFE7FF] to-[#EAF7FF] text-[#0A2342]">
       <header className="sticky top-0 z-20 bg-[#0A2342] text-white px-5 py-3 flex flex-wrap items-center justify-between gap-3">
-        <a href="#home" className="flex items-center gap-3">
+        <Link href="/" className="flex items-center gap-3">
           <img
             src="/logo.webp"
             alt="Omorisco Logo"
@@ -94,17 +100,17 @@ export default function Home() {
               Haulage and Logistics at its Best
             </span>
           </div>
-        </a>
+        </Link>
         <nav className="flex flex-wrap gap-2 text-sm font-bold">
-          <a className="px-3 py-2 rounded-full hover:bg-orange-500" href="#home">Home</a>
-          <a className="px-3 py-2 rounded-full hover:bg-orange-500" href="#services">Services</a>
+          <Link className="px-3 py-2 rounded-full hover:bg-orange-500" href="/">Home</Link>
+          <Link className="px-3 py-2 rounded-full hover:bg-orange-500" href="/services">Services</Link>
           <a className="px-3 py-2 rounded-full hover:bg-orange-500" href="#about">About</a>
-          <a className="px-3 py-2 rounded-full hover:bg-orange-500" href="#quote">Quote / Track</a>
+          <Link className="px-3 py-2 rounded-full hover:bg-orange-500" href="/track">Track</Link>
+          <a className="px-3 py-2 rounded-full hover:bg-orange-500" href="#quote">Quote</a>
           <a className="px-3 py-2 rounded-full hover:bg-orange-500" href="#contact">Contact</a>
         </nav>
       </header>
 
-      {/* SERVICES SLIDESHOW AT TOP */}
       <section id="home" className="relative text-white overflow-hidden">
         <div
           className="min-h- bg-contain bg-no-repeat bg-center bg-[#0A2342] transition-all duration-700 flex items-center"
@@ -127,21 +133,30 @@ export default function Home() {
               Fast, Safe, Nationwide.
             </h1>
 
-            <div className="mt-6 bg-white/10 backdrop-blur rounded-2xl px-5 py-4 max-w-2xl mx-auto">
+            <Link
+              href={`/services/${slides[slide].id}`}
+              className="block mt-6 bg-white/10 backdrop-blur rounded-2xl px-5 py-4 max-w-2xl mx-auto hover:bg-white/20"
+            >
               <h2 className="text-2xl md:text-3xl font-black">
                 {slides[slide].title}
               </h2>
               <p className="text-blue-100 mt-1">{slides[slide].text}</p>
-            </div>
+              <span className="inline-block mt-3 bg-orange-500 text-white font-bold px-4 py-2 rounded-full text-sm">
+                Open This Service →
+              </span>
+            </Link>
 
             <div className="mt-7 flex flex-wrap justify-center gap-3">
               <a href="#quote" className="bg-orange-500 text-white font-bold px-6 py-3 rounded-full">
                 Get a Quote →
               </a>
+              <Link href="/services" className="bg-white text-[#0A2342] font-bold px-6 py-3 rounded-full">
+                View All Services
+              </Link>
               <a
                 href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello Omorisco, I want to make an enquiry.")}`}
                 target="_blank"
-                className="bg-white text-[#0A2342] font-bold px-6 py-3 rounded-full"
+                className="bg-green-500 text-white font-bold px-6 py-3 rounded-full"
               >
                 Chat on WhatsApp
               </a>
@@ -164,35 +179,42 @@ export default function Home() {
       </section>
 
       <section id="services" className="max-w-6xl mx-auto px-5 py-10">
-        <h2 className="text-3xl font-black">
-          Our <span className="text-orange-500">Services</span>
-        </h2>
+        <div className="flex items-center justify-between flex-wrap gap-3">
+          <h2 className="text-3xl font-black">
+            Our <span className="text-orange-500">Services</span>
+          </h2>
+          <Link href="/services" className="bg-[#0A2342] text-white font-bold px-5 py-2 rounded-full">
+            Open Services Page →
+          </Link>
+        </div>
+        <p className="text-gray-700 mt-2">Click any service. It will open on a full page.</p>
+
         <div className="grid md:grid-cols-3 gap-4 mt-6">
-          {slides.map((s, i) => (
-            <button
-              key={s.title}
-              onClick={() => {
-                setSlide(i);
-                window.scrollTo({ top: 0, behavior: "smooth" });
-              }}
-              className="bg-white rounded-2xl shadow overflow-hidden text-left"
+          {slides.map((s) => (
+            <Link
+              key={s.id}
+              href={`/services/${s.id}`}
+              className="bg-white rounded-2xl shadow overflow-hidden block hover:scale-[1.02] transition"
             >
-              <img src={s.img} alt={s.title} className="w-full h-40 object-cover" />
+              <img src={s.img} alt={s.title} className="w-full h-40 object-contain bg-[#0A2342]" />
               <div className="p-5">
                 <h3 className="font-bold">{s.title}</h3>
                 <p className="text-gray-600 mt-2">{s.text}</p>
+                <span className="inline-block mt-4 bg-orange-500 text-white font-bold px-4 py-2 rounded-full text-sm">
+                  Open Service →
+                </span>
               </div>
-            </button>
+            </Link>
           ))}
-          <div className="bg-[#0A2342] text-white rounded-2xl shadow p-6 flex flex-col justify-center">
+          <Link href="/services/corporate" className="bg-[#0A2342] text-white rounded-2xl shadow p-6 flex flex-col justify-center">
             <h3 className="font-bold text-xl">🏢 Corporate Logistics</h3>
             <p className="text-blue-100 mt-2">
               Contracts for traders, companies, manufacturers and e-commerce.
             </p>
-            <a href="#quote" className="mt-4 bg-orange-500 text-center font-bold px-4 py-2 rounded-full">
-              Request Contract
-            </a>
-          </div>
+            <span className="mt-4 bg-orange-500 text-center font-bold px-4 py-2 rounded-full">
+              Open Service →
+            </span>
+          </Link>
         </div>
       </section>
 
@@ -222,14 +244,14 @@ export default function Home() {
             </p>
             <div className="space-y-3 mt-5">
               <p><b>Our Mission:</b> Move goods safely, on time, and at fair prices.</p>
-              <p><b>Our Vision:</b> Become one of Nigeria's most trusted logistics brands.</p>
+              <p><b>Our Vision:</b> Become one of Nigeria&apos;s most trusted logistics brands.</p>
               <p><b>Our Promise:</b> Clear pricing, honest updates, cargo treated like our own.</p>
             </div>
           </div>
           <img
             src="https://images.unsplash.com/photo-1578575437130-527eed3abbec?q=80&w=1200&auto=format&fit=crop"
             alt="Warehouse logistics"
-            className="w-full h-80 object-cover rounded-3xl shadow"
+            className="w-full h-80 object-contain bg-[#0A2342] rounded-3xl shadow"
           />
         </div>
       </section>
@@ -272,7 +294,11 @@ export default function Home() {
 
         <div className="bg-white rounded-2xl shadow p-6 mt-6">
           <h3 className="font-bold text-xl">Track your shipment</h3>
-          <div className="flex gap-2 mt-3">
+          <p className="text-gray-600 mt-1">Open the full Track page for live tracking.</p>
+          <Link href="/track" className="inline-block mt-4 bg-[#0A2342] text-white font-bold px-6 py-3 rounded-full">
+            Open Track Page →
+          </Link>
+          <div className="flex gap-2 mt-5">
             <input placeholder="e.g. OMR-12345" className={inputClass}
               value={trackNo} onChange={(e) => setTrackNo(e.target.value)} />
             <button onClick={() => setTracked(true)}
@@ -314,7 +340,9 @@ export default function Home() {
       </section>
 
       <footer className="bg-[#0A2342] text-white text-center px-5 py-8">
-        <img src="/logo.webp" alt="Omorisco Logo" className="w-20 h-20 object-cover rounded-2xl bg-white mx-auto" />
+        <Link href="/">
+          <img src="/logo.webp" alt="Omorisco Logo" className="w-20 h-20 object-cover rounded-2xl bg-white mx-auto" />
+        </Link>
         <b className="block mt-3">OMORISCO HAULAGE AND LOGISTICS COMPANY LIMITED</b>
         <p className="text-blue-200 mt-2">
           Haulage and Logistics at its Best • Ships Nationwide
