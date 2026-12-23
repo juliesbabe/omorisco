@@ -125,7 +125,7 @@ export default async function ServiceDetailPage({
               <b className="text-lg md:text-xl block leading-tight">
                 OMORISCO <span className="text-orange-500">HAULAGE</span>
               </b>
-              <span className="text-xs text-blue-200">Click logo to go Home</span>
+              <span className="text-xs text-blue-200">Haulage and Logistics at its Best</span>
             </div>
           </Link>
         </div>
