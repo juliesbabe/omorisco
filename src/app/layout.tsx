@@ -3,7 +3,7 @@ import Script from "next/script";
 import "./globals.css";
 import ChatBot from "@/components/ChatBot";
 
-const siteUrl = "https://omorisco.vercel.app";
+const siteUrl = "https://www.omoriscologistics.com";
 const gaId = process.env.NEXT_PUBLIC_GA_ID;
 const googleVerification =
   process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;

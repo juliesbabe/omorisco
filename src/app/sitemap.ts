@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const baseUrl = "https://omorisco.vercel.app";
+const baseUrl = "https://www.omoriscologistics.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
