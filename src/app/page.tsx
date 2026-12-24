@@ -327,6 +327,8 @@ export default function Home() {
             <br />
             WhatsApp: +234 904 048 8390
             <br />
+            Email: <a href="mailto:info@omoriscologistics.com" className="underline">info@omoriscologistics.com</a>
+            <br />
             Mon to Sat, 8am to 6pm
           </p>
           <a
