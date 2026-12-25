@@ -1,7 +1,6 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
@@ -11,6 +10,20 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  async redirects() {
+    return [
+      {
+        source: "/webmail",
+        destination: "https://mail.zoho.com",
+        permanent: false,
+      },
+      {
+        source: "/webmail/:path*",
+        destination: "https://mail.zoho.com",
+        permanent: false,
+      },
+    ];
   },
 };
 
