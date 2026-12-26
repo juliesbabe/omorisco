@@ -11,20 +11,6 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  async redirects() {
-    return [
-      {
-        source: "/webmail",
-        destination: "https://mail.zoho.com",
-        permanent: false,
-      },
-      {
-        source: "/webmail/:path*",
-        destination: "https://mail.zoho.com",
-        permanent: false,
-      },
-    ];
-  },
 };
 
 export default nextConfig;
