@@ -8,31 +8,31 @@ const slides = [
   {
     id: "road",
     title: "🚚 Road Haulage",
-    text: "Interstate trucking and container haulage across Nigeria",
+    text: "Interstate trucking and 20ft/40ft container haulage from Lagos ports, warehouses and factories to every state in Nigeria, with careful loading and WhatsApp updates.",
     img: "https://images.unsplash.com/photo-1519003722824-194d4455a60c?q=80&w=1800&auto=format&fit=crop",
   },
   {
     id: "sea",
     title: "🚢 Sea Freight & Clearing",
-    text: "Port clearing from Apapa, Tin Can and Lekki to anywhere",
+    text: "Clearing support from Apapa, Tin Can and Lekki ports, plus container haulage and final delivery to your warehouse, shop, factory or home anywhere in Nigeria.",
     img: "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?q=80&w=1800&auto=format&fit=crop",
   },
   {
     id: "air",
     title: "✈️ Air Freight",
-    text: "Fast air cargo for urgent and valuable shipments",
+    text: "Fast air cargo for urgent, valuable and time-sensitive goods like electronics, spare parts and business supplies, with airport pickup and door delivery support.",
     img: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=1800&auto=format&fit=crop",
   },
   {
     id: "warehouse",
     title: "🏭 Warehousing & Distribution",
-    text: "Safe storage, sorting and nationwide distribution",
+    text: "Safe short-term and long-term storage in Lagos with sorting, packaging, inventory handling and nationwide distribution to customers and branches.",
     img: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=1800&auto=format&fit=crop",
   },
   {
     id: "relocation",
     title: "🏠 Relocation & Interstate Delivery",
-    text: "House, office and goods delivery between states",
+    text: "Careful house, office and shop relocation within Lagos and between states, for furniture, electronics, personal belongings and business goods.",
     img: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?q=80&w=1800&auto=format&fit=crop",
   },
 ];
@@ -209,7 +209,7 @@ export default function Home() {
           <Link href="/services/corporate" className="bg-[#0A2342] text-white rounded-2xl shadow p-6 flex flex-col justify-center">
             <h3 className="font-bold text-xl">🏢 Corporate Logistics</h3>
             <p className="text-blue-100 mt-2">
-              Contracts for traders, companies, manufacturers and e-commerce.
+              Dedicated logistics contracts for companies, manufacturers, distributors, traders and e-commerce businesses that move goods regularly across Nigeria.
             </p>
             <span className="mt-4 bg-orange-500 text-center font-bold px-4 py-2 rounded-full">
               Open Service →
@@ -232,20 +232,67 @@ export default function Home() {
         ))}
       </section>
 
-      <section id="about" className="max-w-6xl mx-auto px-5 py-10">
-        <div className="grid md:grid-cols-2 gap-8 items-center">
+      <section id="about" className="max-w-7xl w-full mx-auto px-5 md:px-10 py-10">
+        <div className="grid lg:grid-cols-[1.25fr_0.75fr] gap-10 items-start">
           <div>
             <h2 className="text-3xl font-black">
               About <span className="text-orange-500">Omorisco</span>
             </h2>
-            <p className="mt-3 text-gray-600">
-              We help businesses and individuals move goods safely across Nigeria,
-              from Lagos ports to every state, town and market.
+            <p className="mt-3 text-gray-600 leading-8">
+              Omorisco Haulage and Logistics Company Limited is a Nigerian logistics company based in
+              Ikeja Industrial Estate, Lagos, serving customers across all 36 states and the FCT. We help
+              importers, traders, manufacturers, companies and individuals move goods safely from Lagos
+              ports, airports, warehouses, factories and markets to homes, shops, offices, construction
+              sites and business branches nationwide.
             </p>
-            <div className="space-y-3 mt-5">
-              <p><b>Our Mission:</b> Move goods safely, on time, and at fair prices.</p>
-              <p><b>Our Vision:</b> Become one of Nigeria&apos;s most trusted logistics brands.</p>
-              <p><b>Our Promise:</b> Clear pricing, honest updates, cargo treated like our own.</p>
+            <p className="mt-3 text-gray-600 leading-8">
+              From container haulage and port clearing support to warehousing, relocation, air freight and
+              corporate logistics contracts, our goal is simple: reduce the stress of moving goods in Nigeria
+              through clear pricing, honest communication, careful handling and dependable delivery.
+            </p>
+            <div className="grid sm:grid-cols-2 gap-4 mt-6">
+              <div className="bg-white rounded-2xl shadow p-5 border-t-4 border-orange-500">
+                <h3 className="font-black text-lg">Our Mission</h3>
+                <p className="text-gray-600 leading-7 mt-2">
+                  To move goods safely, on time and at fair prices, while giving every customer clear
+                  updates and peace of mind from pickup to final delivery.
+                </p>
+              </div>
+              <div className="bg-white rounded-2xl shadow p-5 border-t-4 border-blue-600">
+                <h3 className="font-black text-lg">Our Vision</h3>
+                <p className="text-gray-600 leading-7 mt-2">
+                  To become one of Nigeria&apos;s most trusted logistics brands, known for reliability,
+                  honesty and excellent service in haulage and distribution nationwide.
+                </p>
+              </div>
+              <div className="bg-white rounded-2xl shadow p-5 border-t-4 border-green-600">
+                <h3 className="font-black text-lg">Our Promise</h3>
+                <p className="text-gray-600 leading-7 mt-2">
+                  Clear pricing before loading, honest updates during the journey, and cargo treated
+                  with the same care as our own property.
+                </p>
+              </div>
+              <div className="bg-white rounded-2xl shadow p-5 border-t-4 border-yellow-500">
+                <h3 className="font-black text-lg">Our Values</h3>
+                <p className="text-gray-600 leading-7 mt-2">
+                  Safety first, integrity in pricing, respect for customers, responsibility for every
+                  load, and commitment to delivering as promised.
+                </p>
+              </div>
+            </div>
+            <div className="grid grid-cols-3 gap-3 mt-6 text-center">
+              <div className="bg-[#0A2342] text-white rounded-2xl p-4">
+                <b className="text-xl block">36</b>
+                <span className="text-xs text-blue-200">States Served</span>
+              </div>
+              <div className="bg-orange-500 text-white rounded-2xl p-4">
+                <b className="text-xl block">6</b>
+                <span className="text-xs">Core Services</span>
+              </div>
+              <div className="bg-green-600 text-white rounded-2xl p-4">
+                <b className="text-xl block">Mon-Sat</b>
+                <span className="text-xs">8am to 6pm</span>
+              </div>
             </div>
           </div>
           <img
