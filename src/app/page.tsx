@@ -108,6 +108,7 @@ export default function Home() {
           <Link className="px-3 py-2 rounded-full hover:bg-orange-500" href="/track">Track</Link>
           <a className="px-3 py-2 rounded-full hover:bg-orange-500" href="#quote">Quote</a>
           <a className="px-3 py-2 rounded-full hover:bg-orange-500" href="#contact">Contact</a>
+          <Link className="px-3 py-2 rounded-full bg-orange-500" href="/download">Download App</Link>
         </nav>
       </header>
 
@@ -150,7 +151,9 @@ export default function Home() {
               <a href="#quote" className="bg-orange-500 text-white font-bold px-6 py-3 rounded-full">
                 Get a Quote →
               </a>
-              <Link href="/services" className="bg-white text-[#0A2342] font-bold px-6 py-3 rounded-full">
+              <Link href="/download" className="bg-green-600 text-white font-bold px-6 py-3 rounded-full">
+                Download Android App
+              </Link>              <Link href="/services" className="bg-white text-[#0A2342] font-bold px-6 py-3 rounded-full">
                 View All Services
               </Link>
               <a
