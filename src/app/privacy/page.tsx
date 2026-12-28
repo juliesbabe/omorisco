@@ -10,7 +10,7 @@ export default function PrivacyPage() {
     <main className="min-h-screen bg-[#FFF7ED] text-[#0A2342] px-5 py-10">
       <section className="max-w-4xl mx-auto bg-white rounded-3xl shadow p-6 md:p-10">
         <Link href="/" className="inline-block bg-[#0A2342] text-white font-bold px-4 py-2 rounded-full">
-          ← Back to Home
+          ← Home
         </Link>
 
         <h1 className="text-4xl font-black mt-7">

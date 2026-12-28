@@ -74,7 +74,7 @@ export default function ServicesPage() {
 
       <section className="max-w-7xl w-full mx-auto px-5 md:px-10 py-10">
         <Link href="/" className="inline-block bg-white font-bold px-4 py-2 rounded-full shadow mb-5">
-          ← Back to Home
+          ← Home
         </Link>
 
         <h1 className="text-4xl font-black">

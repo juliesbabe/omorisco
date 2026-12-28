@@ -123,7 +123,7 @@ export default function AdminPage() {
             Unlock Admin →
           </button>
 
-          <Link href="/" className="inline-block mt-5 font-bold">← Back to Home</Link>
+          <Link href="/" className="inline-block mt-5 font-bold">← Home</Link>
         </form>
       </main>
     );

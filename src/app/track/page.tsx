@@ -94,7 +94,7 @@ export default function TrackPage() {
             href="/"
             className="bg-white text-[#0A2342] font-bold px-4 py-2 rounded-full shrink-0"
           >
-            ← Back to Home
+            ← Home
           </Link>
 
           <Link href="/" className="flex items-center gap-3 shrink-0">

@@ -151,7 +151,7 @@ export default async function ServiceDetailPage({
       <header className="bg-[#0A2342] text-white w-full px-4 md:px-6 py-4">
         <div className="w-full flex items-center justify-between gap-3">
           <Link href="/services" className="bg-white text-[#0A2342] font-bold px-4 py-2 rounded-full shrink-0">
-            ← Back to Services
+            ← Services
           </Link>
           <Link href="/" className="flex items-center gap-3 shrink-0">
             <img src="/logo.webp" alt="Omorisco Logo" className="w-16 h-16 md:w-20 md:h-20 rounded-2xl object-cover bg-white" />
