@@ -20,7 +20,7 @@ const services = [
     id: "road",
     title: "🚚 Road Haulage",
     short: "Interstate trucking and container haulage across Nigeria",
-    img: "https://images.unsplash.com/photo-1519003722824-194d4455a60c?q=80&w=1600&auto=format&fit=crop",
+    img: "https://images.unsplash.com/photo-1519003722824-194d4455a60c?q=80&w=800&auto=format&fit=crop",
     intro: "Our Road Haulage service is built for customers who need goods moved safely by truck from Lagos to any part of Nigeria, or from one state to another. We handle 20ft and 40ft containers from the ports, bulk cargo from warehouses and factories, building materials for construction sites, machinery and equipment, agricultural produce, and general goods for traders and distributors. Every job starts with understanding your load, pickup point, destination and delivery timeline, so we can provide the right truck size and a clear price before loading begins.",
     details: [
       "20ft and 40ft container haulage from Apapa, Tin Can and Lekki ports",
@@ -40,7 +40,7 @@ const services = [
     id: "sea",
     title: "🚢 Sea Freight & Clearing",
     short: "Port clearing support from Apapa, Tin Can and Lekki",
-    img: "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?q=80&w=1600&auto=format&fit=crop",
+    img: "https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?q=80&w=800&auto=format&fit=crop",
     intro: "Importing goods into Nigeria can be stressful when you do not understand port process, documentation, examination, terminal charges and haulage arrangement. Our Sea Freight and Clearing support helps importers move from container arrival to final delivery with better guidance and coordination. We support customers bringing in vehicles, machinery, electronics, building materials, household goods and general merchandise through Apapa, Tin Can Island and Lekki Deep Sea Port, then arrange haulage to Lagos or any state in Nigeria.",
     details: [
       "Clearing support for containers at Apapa, Tin Can and Lekki ports",
@@ -60,7 +60,7 @@ const services = [
     id: "air",
     title: "✈️ Air Freight",
     short: "Fast air cargo for urgent and valuable shipments",
-    img: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=1600&auto=format&fit=crop",
+    img: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=800&auto=format&fit=crop",
     intro: "When time is important, road transport may be too slow. Our Air Freight service helps customers move urgent and valuable cargo quickly by air, with support for airport pickup, handling and final door delivery. This service is suitable for electronics, phone accessories, spare parts, medical supplies, fashion items, documents, samples and business goods that must arrive fast to meet customer demand or avoid business delay.",
     details: [
       "Fast movement for urgent and time-sensitive cargo",
@@ -80,7 +80,7 @@ const services = [
     id: "warehouse",
     title: "🏭 Warehousing & Distribution",
     short: "Safe storage, sorting and nationwide distribution",
-    img: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=1600&auto=format&fit=crop",
+    img: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=800&auto=format&fit=crop",
     intro: "Many businesses lose money because goods are stored in unsafe places, mixed up, damaged or difficult to distribute when customers order. Our Warehousing and Distribution service provides safe storage space in Lagos for importers, traders, manufacturers and e-commerce sellers. We help receive goods, sort them, keep basic inventory records, package orders where needed, and distribute to customers, distributors and branches across Nigeria when you are ready.",
     details: [
       "Short-term storage after port clearing or interstate arrival",
@@ -100,7 +100,7 @@ const services = [
     id: "relocation",
     title: "🏠 Relocation & Interstate Delivery",
     short: "House, office and goods delivery between states",
-    img: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?q=80&w=1600&auto=format&fit=crop",
+    img: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?q=80&w=800&auto=format&fit=crop",
     intro: "Moving to a new house, office or shop is stressful, especially when furniture, electronics and personal belongings must travel a long distance. Our Relocation and Interstate Delivery service helps families, workers, students, businesses and organisations move their property within Lagos or from one state to another. We arrange suitable truck size based on your load, support careful loading arrangement, and deliver to your new location with clear communication throughout the journey.",
     details: [
       "House relocation within Lagos and interstate",
@@ -120,7 +120,7 @@ const services = [
     id: "corporate",
     title: "🏢 Corporate Logistics",
     short: "Contracts for companies, traders and e-commerce",
-    img: "https://images.unsplash.com/photo-1578575437130-527eed3abbec?q=80&w=1600&auto=format&fit=crop",
+    img: "https://images.unsplash.com/photo-1578575437130-527eed3abbec?q=80&w=800&auto=format&fit=crop",
     intro: "Businesses that move goods every week need a logistics partner they can trust, not a new driver search every time. Our Corporate Logistics service is designed for companies, manufacturers, distributors, wholesalers, supermarkets, construction firms and e-commerce businesses with regular movement needs. We plan pickups, support branch distribution, move stock between warehouses, deliver to customers and provide priority communication so your team always knows what is happening with each shipment.",
     details: [
       "Regular weekly or monthly haulage contracts",
