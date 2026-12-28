@@ -29,6 +29,13 @@ export default function AdminPage() {
   const [error, setError] = useState("");
   const [enquiries, setEnquiries] = useState<Enquiry[]>([]);
   const [loading, setLoading] = useState(false);
+  const [shipName, setShipName] = useState("");
+  const [shipPhone, setShipPhone] = useState("");
+  const [shipPickup, setShipPickup] = useState("");
+  const [shipDelivery, setShipDelivery] = useState("");
+  const [shipCargo, setShipCargo] = useState("");
+  const [shipStatus, setShipStatus] = useState("new");
+  const [creating, setCreating] = useState(false);
 
   useEffect(() => {
     if (sessionStorage.getItem("omorisco_admin") === "yes") {
@@ -76,6 +83,17 @@ export default function AdminPage() {
     setPassword("");
   }
 
+  async function createShipment(e: React.FormEvent) {
+    e.preventDefault();
+    if (!shipName.trim() || !shipPhone.trim() || !shipPickup.trim() || !shipDelivery.trim()) { alert("Fill name, phone, pickup and delivery"); return; }
+    setCreating(true);
+    const { error } = await supabase.from("enquiries").insert({ name: shipName.trim(), phone: shipPhone.trim(), pickup_city: shipPickup.trim(), delivery_city: shipDelivery.trim(), cargo_type: shipCargo.trim() || "General Goods", weight: "", message: "Created by admin for tracking", status: shipStatus });
+    setCreating(false);
+    if (error) { alert("Could not create shipment"); console.log(error); return; }
+    alert("Shipment created. Client can track with phone number " + shipPhone.trim());
+    setShipName(""); setShipPhone(""); setShipPickup(""); setShipDelivery(""); setShipCargo(""); setShipStatus("new");
+    loadEnquiries();
+  }
   async function updateStatus(id: string, status: string) {
     const { error } = await supabase
       .from("enquiries")
@@ -150,6 +168,25 @@ export default function AdminPage() {
       </header>
 
       <section className="max-w-6xl mx-auto px-5 py-8">
+        <form onSubmit={createShipment} className="bg-white rounded-3xl shadow p-6 mt-2 mb-8">
+          <h2 className="text-2xl font-black">Create <span className="text-orange-500">Shipment Tracking</span></h2>
+          <p className="text-gray-600 mt-1">For clients who booked by phone or WhatsApp. Client will track with phone number.</p>
+          <div className="grid md:grid-cols-2 gap-3 mt-5">
+            <input value={shipName} onChange={(e) => setShipName(e.target.value)} placeholder="Client name" className="border border-gray-300 rounded-full px-5 py-3 text-black" />
+            <input value={shipPhone} onChange={(e) => setShipPhone(e.target.value)} placeholder="Client phone e.g. 08078128005" className="border border-gray-300 rounded-full px-5 py-3 text-black" />
+            <input value={shipPickup} onChange={(e) => setShipPickup(e.target.value)} placeholder="Pickup city e.g. Lagos" className="border border-gray-300 rounded-full px-5 py-3 text-black" />
+            <input value={shipDelivery} onChange={(e) => setShipDelivery(e.target.value)} placeholder="Delivery city e.g. Abuja" className="border border-gray-300 rounded-full px-5 py-3 text-black" />
+            <input value={shipCargo} onChange={(e) => setShipCargo(e.target.value)} placeholder="Cargo type e.g. General Goods" className="border border-gray-300 rounded-full px-5 py-3 text-black" />
+            <select value={shipStatus} onChange={(e) => setShipStatus(e.target.value)} className="border border-gray-300 rounded-full px-5 py-3 text-black bg-white">
+              <option value="new">new - Booking Received</option>
+              <option value="contacted">contacted - Confirmed</option>
+              <option value="in_transit">in_transit - In Transit</option>
+              <option value="arriving">arriving - Arriving Soon</option>
+              <option value="delivered">delivered - Delivered</option>
+            </select>
+          </div>
+          <button disabled={creating} className="bg-orange-500 text-white font-bold px-6 py-3 rounded-full mt-5">{creating ? "Creating..." : "Create Shipment"}</button>
+        </form>
         <h1 className="text-3xl font-black">Customer <span className="text-orange-500">Enquiries</span></h1>
         <p className="text-gray-700 mt-1">{loading ? "Loading..." : `${enquiries.length} enquiries found`}</p>
 
