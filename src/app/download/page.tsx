@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-const APK_URL = "https://expo.dev/artifacts/eas/vAif5KQoEMHncReia1Y_y_9ApfN1RfWX0mwns00eBIA.apk";
+const APK_URL = "https://expo.dev/artifacts/eas/8x7YFWAocXHkqW5enBwQD5J9TeNH95Y8VprUJNFLUdU.apk";
 
 export default function DownloadPage() {
   return (
