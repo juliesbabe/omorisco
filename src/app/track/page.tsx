@@ -68,7 +68,7 @@ export default function TrackPage() {
     const { data, error } = await supabase
       .from("enquiries")
       .select("id,name,phone,pickup_city,delivery_city,cargo_type,status,created_at")
-      .or(`phone.ilike.%${cleanPhone}%,id.eq.${value}`)
+      .ilike("phone", `%${cleanPhone.slice(-10)}%`)
       .order("created_at", { ascending: false })
       .limit(1);
 
